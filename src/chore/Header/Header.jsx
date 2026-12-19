@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
 import './Header.css';
 
-const Header = () => (
+const Header = ({ homePath, navigation }) => (
   <header className="site-header">
     <Link
       className="wordmark"
-      to="/"
+      to={homePath}
       aria-label="Draw Red home"
       onClick={() => window.scrollTo(0, 0)}
     >
@@ -19,41 +19,16 @@ const Header = () => (
       </span>
     </Link>
     <nav aria-label="Main navigation">
-      <Link
-        className="nav-link"
-        to="/ancestries"
-        onClick={() => window.scrollTo(0, 0)}
-      >
-        Ancestries
-      </Link>
-      <Link
-        className="nav-link"
-        to="/cultures"
-        onClick={() => window.scrollTo(0, 0)}
-      >
-        Cultures
-      </Link>
-      <Link
-        className="nav-link"
-        to="/skills"
-        onClick={() => window.scrollTo(0, 0)}
-      >
-        Skills
-      </Link>
-      <Link
-        className="nav-link"
-        to="/perks"
-        onClick={() => window.scrollTo(0, 0)}
-      >
-        Perks
-      </Link>
-      <Link
-        className="nav-link"
-        to="/equipment"
-        onClick={() => window.scrollTo(0, 0)}
-      >
-        Equipment
-      </Link>
+      {navigation.map(({ path, label }) => (
+        <Link
+          key={path}
+          className="nav-link"
+          to={path}
+          onClick={() => window.scrollTo(0, 0)}
+        >
+          {label}
+        </Link>
+      ))}
     </nav>
   </header>
 );
