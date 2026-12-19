@@ -6,6 +6,7 @@ const routes = {
   '/': Pages.Welcome,
   '/welcome': Pages.Welcome,
   '/ancestries': Pages.Ancestries,
+  '/skills': Pages.Skills,
   '/equipment': Pages.Equipment,
   '/perks': Pages.Perks,
 };
