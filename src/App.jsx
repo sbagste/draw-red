@@ -6,6 +6,7 @@ const routes = {
   '/': Pages.Welcome,
   '/welcome': Pages.Welcome,
   '/ancestries': Pages.Ancestries,
+  '/perks': Pages.Perks,
 };
 
 const App = () => (

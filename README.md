@@ -2,8 +2,8 @@
 
 A website featuring a Draw Steel rework for a Dragon Age setup.
 
-The `/` and `/welcome` routes display the Welcome page; `/ancestries` displays the
-ancestry rules from `src/pages/Ancestries/ancestries.md`. React Router uses hash-based URLs
+The `/` and `/welcome` routes display the Welcome page. The `/ancestries` and `/perks`
+routes display the Markdown rules in their respective page folders. React Router uses hash-based URLs
 (for example, `/draw-red/#/`) so routes work on GitHub Pages.
 
 ## GitHub Pages

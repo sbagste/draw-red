@@ -26,6 +26,13 @@ const Header = () => (
       >
         Ancestries
       </Link>
+      <Link
+        className="nav-link"
+        to="/perks"
+        onClick={() => window.scrollTo(0, 0)}
+      >
+        Perks
+      </Link>
     </nav>
   </header>
 );
