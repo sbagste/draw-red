@@ -2,7 +2,7 @@
 
 A website featuring a Draw Steel rework for a Dragon Age setup.
 
-The `/` route displays the Welcome page. React Router uses hash-based URLs
+The `/` and `/welcome` routes display the Welcome page. React Router uses hash-based URLs
 (for example, `/draw-red/#/`) so routes work on GitHub Pages.
 
 ## GitHub Pages
