@@ -1,26 +1,29 @@
-# draw-red
+# Draw Red
 
-A website featuring a Draw Steel rework for a Dragon Age setup.
+A personal website featuring a Draw Steel rework for a Dragon Age setting.
+The website was built using GitHub Copilot.
 
-The `/` and `/welcome` routes display the Welcome page. The `/ancestries` and `/perks`
-routes display the Markdown rules in their respective page folders. React Router uses hash-based URLs
-(for example, `/draw-red/#/`) so routes work on GitHub Pages.
+[Visit Draw Red](https://sbagste.github.io/draw-red/)
 
-## GitHub Pages
+## Contributions
 
-The site will be available at [https://sbagste.github.io/draw-red/](https://sbagste.github.io/draw-red/).
-The GitHub Actions workflow builds and deploys the site whenever changes are pushed
-to the `main` branch, or when the workflow is run manually.
+This is a personal project and I do not accept contributions.
 
-To enable deployment for this repository, open **Settings → Pages** and set the
-build and deployment source to **GitHub Actions**. The workflow is defined in
-`.github/workflows/pages.yml`.
+## Local development
 
-To build the site locally, run:
+Install dependencies and start the development server:
 
 ```sh
 npm ci
+npm run dev
+```
+
+To build the site:
+
+```sh
 npm run build
 ```
 
 The production files are generated in `dist/`.
+GitHub Actions deploys the site to GitHub Pages when changes are pushed to `main`
+or when the workflow is run manually. The site uses hash-based routing for GitHub Pages.
