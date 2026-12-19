@@ -22,6 +22,8 @@
 .rules-sidebar nav {
   position: sticky;
   top: 32px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
 }
 
 .rules-status {
@@ -51,6 +53,15 @@
 
 .rules-sidebar li + li {
   margin-top: 15px;
+}
+
+.rules-sidebar li.rules-level-shortcut {
+  margin-top: 6px;
+  padding-left: 14px;
+}
+
+.rules-sidebar .rules-level-shortcut button {
+  font-size: 13px;
 }
 
 .rules-sidebar button {
@@ -115,6 +126,7 @@
 }
 
 .rules-content h3 {
+  scroll-margin-top: 32px;
   margin: 32px 0 12px;
   color: #d8867a;
   font-size: 22px;
@@ -207,6 +219,11 @@
     margin-top: 0;
   }
 
+  .rules-sidebar nav {
+    max-height: none;
+    overflow: visible;
+  }
+
   .rules-sidebar ul {
     display: flex;
     flex-wrap: wrap;
@@ -216,5 +233,10 @@
 
   .rules-sidebar li + li {
     margin-top: 0;
+  }
+
+  .rules-sidebar li.rules-level-shortcut {
+    margin-top: 0;
+    padding-left: 0;
   }
 }

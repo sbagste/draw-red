@@ -115,6 +115,7 @@ const ClassDocument = ({ classId, specializationId, documentId }) => {
       content={loadedDocument?.content ?? ''}
       title={title}
       status={status}
+      levelShortcuts={!documentId}
     />
   );
 };

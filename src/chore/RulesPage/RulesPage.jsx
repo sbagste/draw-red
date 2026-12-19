@@ -11,6 +11,17 @@ const SectionHeading = ({ children }) => (
   </h2>
 );
 
+const LevelHeading = ({ children }) => {
+  const name = String(children);
+  return /^level \d+$/i.test(name) ? (
+    <h3 id={headingId(name)} tabIndex={-1}>
+      {children}
+    </h3>
+  ) : (
+    <h3>{children}</h3>
+  );
+};
+
 const RulesTable = ({ children }) => (
   <div className="rules-table-wrap">
     <table>{children}</table>
@@ -27,10 +38,13 @@ const goToSection = (name) => {
   }
 };
 
-const RulesPage = ({ content, title, toolbar, status }) => {
-  const sections = [...content.matchAll(/^## (.+)$/gm)].map(
-    (match) => match[1],
-  );
+const RulesPage = ({ content, title, toolbar, status, levelShortcuts }) => {
+  const sections = [...content.matchAll(/^## (.+)$|^### (level \d+)[ \t]*$/gim)]
+    .filter((match) => match[1] || levelShortcuts)
+    .map((match) => ({
+      name: (match[1] || match[2]).replace(/^level/i, 'Level'),
+      isLevel: Boolean(match[2]),
+    }));
 
   return (
     <div className="rules-page">
@@ -46,8 +60,11 @@ const RulesPage = ({ content, title, toolbar, status }) => {
               <nav aria-label={`${title} on this page`}>
                 <p className="rules-sidebar-title">On this page</p>
                 <ul>
-                  {sections.map((name) => (
-                    <li key={name}>
+                  {sections.map(({ name, isLevel }) => (
+                    <li
+                      key={name}
+                      className={isLevel ? 'rules-level-shortcut' : undefined}
+                    >
                       <button type="button" onClick={() => goToSection(name)}>
                         {name}
                       </button>
@@ -60,7 +77,11 @@ const RulesPage = ({ content, title, toolbar, status }) => {
               <p className="rules-eyebrow">Create your hero</p>
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                components={components}
+                components={
+                  levelShortcuts
+                    ? { ...components, h3: LevelHeading }
+                    : components
+                }
               >
                 {content}
               </ReactMarkdown>
