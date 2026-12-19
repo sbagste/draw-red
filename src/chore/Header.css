@@ -1,0 +1,67 @@
+.site-header {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 0 7%;
+  border-bottom: 1px solid #ffffff14;
+  background: #120f0f;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f0e9dd;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-symbol {
+  width: 26px;
+  height: 26px;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 32px 0;
+  border: 0;
+  background: transparent;
+  color: #e7ddd3;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-status {
+  margin-left: 8px;
+  color: #b6a49a;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    min-height: 72px;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 6%;
+  }
+
+  .nav-link {
+    padding: 27px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .wordmark {
+    font-size: 16px;
+  }
+}
