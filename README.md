@@ -2,6 +2,9 @@
 
 A website featuring a Draw Steel rework for a Dragon Age setup.
 
+The `/` route displays the Welcome page. React Router uses hash-based URLs
+(for example, `/draw-red/#/`) so routes work on GitHub Pages.
+
 ## GitHub Pages
 
 The site will be available at [https://sbagste.github.io/draw-red/](https://sbagste.github.io/draw-red/).
