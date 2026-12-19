@@ -144,33 +144,6 @@ h1 span {
   stroke-width: 4;
 }
 
-.site-footer {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 26px 7%;
-  border-top: 1px solid #ffffff12;
-  color: #a89b90;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-}
-
-.footer-wordmark {
-  color: #d2c5b9;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.footer-notice {
-  max-width: 680px;
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.01em;
-  line-height: 1.6;
-  text-align: center;
-}
-
 @media (max-width: 760px) {
   .hero {
     min-height: auto;
@@ -186,13 +159,6 @@ h1 span {
     margin: 30px auto 0;
     width: min(100%, 390px);
   }
-
-  .site-footer {
-    flex-direction: column;
-    gap: 12px;
-    padding: 24px 6%;
-  }
-
 }
 
 @media (max-width: 400px) {
