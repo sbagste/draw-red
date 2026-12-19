@@ -1,6 +1,5 @@
 import './App.css'
-import Footer from './chore/Footer'
-import Header from './chore/Header'
+import Layout from './chore/Layout'
 
 const StainedWindow = () => (
   <svg className="stained-window" viewBox="0 0 500 650" fill="none" aria-hidden="true">
@@ -43,33 +42,27 @@ const Crest = () => (
 )
 
 const App = () => (
-  <div className="site-shell">
-    <Header />
-
-    <main id="top">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-content">
-          <h1 id="hero-title">Create your outstanding hero and <span>fight through Thedas.</span></h1>
-          <div className="hero-rule" aria-hidden="true" />
-          <p className="hero-copy">Follow the guide and forge your hero.</p>
-          <button className="primary-link" type="button" disabled>
-            START WITH YOUR ANCESTRY
-            <svg className="crossed-swords" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 3l2 6 11 11 3-3L9 6 4 3zm16 0-2 6L7 20l-3-3L15 6l5-3zM14 18l4-4M6 14l4 4M18 20l2 2m-14-2-2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <p className="availability-note">Ancestries coming soon</p>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="art-glow" />
-          <StainedWindow />
-          <Crest />
-        </div>
-      </section>
-    </main>
-
-    <Footer />
-  </div>
+  <Layout>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-content">
+        <h1 id="hero-title">Create your outstanding hero and <span>fight through Thedas.</span></h1>
+        <div className="hero-rule" aria-hidden="true" />
+        <p className="hero-copy">Follow the guide and forge your hero.</p>
+        <button className="primary-link" type="button" disabled>
+          START WITH YOUR ANCESTRY
+          <svg className="crossed-swords" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 3l2 6 11 11 3-3L9 6 4 3zm16 0-2 6L7 20l-3-3L15 6l5-3zM14 18l4-4M6 14l4 4M18 20l2 2m-14-2-2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <p className="availability-note">Ancestries coming soon</p>
+      </div>
+      <div className="hero-art" aria-hidden="true">
+        <div className="art-glow" />
+        <StainedWindow />
+        <Crest />
+      </div>
+    </section>
+  </Layout>
 )
 
 export default App
