@@ -7,6 +7,7 @@ const routes = {
   '/welcome': Pages.Welcome,
   '/ancestries': Pages.Ancestries,
   '/skills': Pages.Skills,
+  '/cultures': Pages.Cultures,
   '/equipment': Pages.Equipment,
   '/perks': Pages.Perks,
 };

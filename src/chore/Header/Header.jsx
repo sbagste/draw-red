@@ -28,6 +28,13 @@ const Header = () => (
       </Link>
       <Link
         className="nav-link"
+        to="/cultures"
+        onClick={() => window.scrollTo(0, 0)}
+      >
+        Cultures
+      </Link>
+      <Link
+        className="nav-link"
         to="/skills"
         onClick={() => window.scrollTo(0, 0)}
       >
