@@ -7,12 +7,16 @@ const documents = import.meta.glob('./content/*.md', {
   query: '?raw',
 });
 
-const linkedDocumentSections = {
-  'mage-death-caller-minion-rules.md': 'minion-rules',
-  'mage-death-caller-portfolio.md': 'portfolio',
-  'rogue-ranger-companion-rules.md': 'companion-rules',
-  'rogue-ranger-companions.md': 'companions',
-};
+const linkedDocumentRoutes = Object.fromEntries(
+  classes.flatMap((classOption) =>
+    classOption.specializations.flatMap((specialization) =>
+      (specialization.relatedDocuments ?? []).map((document) => [
+        `${document.file}.md`,
+        `#/classes/${classOption.id}/${specialization.id}/${document.id}`,
+      ]),
+    ),
+  ),
+);
 
 const readDocument = async (filename) => {
   const loadDocument = documents[`./content/${filename}.md`];
@@ -26,24 +30,32 @@ const readDocument = async (filename) => {
   return content;
 };
 
-const appendSupplement = (content) => content.replace(/^# (.+)$/gm, '## $1');
+const normalizeDocumentHeadings = (content) => {
+  let headingCount = 0;
+  return content.replace(/^# (.+)$/gm, (heading) => {
+    headingCount += 1;
+    return headingCount === 1 ? heading : `## ${heading.slice(2)}`;
+  });
+};
 
 const resolveDocumentLinks = (content) =>
   content.replace(/\]\(\.\/([^)\s]+\.md)\)/g, (link, filename) =>
-    linkedDocumentSections[filename]
-      ? `](#section-${linkedDocumentSections[filename]})`
+    linkedDocumentRoutes[filename]
+      ? `](${linkedDocumentRoutes[filename]})`
       : link,
   );
 
-const ClassDocument = ({ classId, specializationId }) => {
+const ClassDocument = ({ classId, specializationId, documentId }) => {
   const classOption = classes.find(({ id }) => id === classId);
   const specialization = classOption.specializations.find(
     ({ id }) => id === specializationId,
   );
-  const filename = specialization?.file ?? classOption.file;
-  const supplements = specialization?.supplemental ?? [];
-  const documentKey = [filename, ...supplements].join('|');
-  const specializationLinks = specialization
+  const relatedDocument = specialization?.relatedDocuments?.find(
+    ({ id }) => id === documentId,
+  );
+  const filename =
+    relatedDocument?.file ?? specialization?.file ?? classOption.file;
+  const specializationLinks = specializationId
     ? ''
     : [
         '## Specializations',
@@ -57,39 +69,38 @@ const ClassDocument = ({ classId, specializationId }) => {
   const [loadedDocument, setLoadedDocument] = useState(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     let active = true;
-    Promise.all(documentKey.split('|').map(readDocument))
-      .then(([mainDocument, ...supplementalDocuments]) => {
+    readDocument(filename)
+      .then((mainDocument) => {
         const content = resolveDocumentLinks(
-          [
-            mainDocument,
-            ...supplementalDocuments.map(appendSupplement),
-            specializationLinks,
-          ]
+          [normalizeDocumentHeadings(mainDocument), specializationLinks]
             .filter(Boolean)
             .join('\n\n'),
         );
         if (active) {
-          setLoadedDocument({ key: documentKey, content });
+          setLoadedDocument({ key: filename, content });
         }
       })
       .catch((error) => {
         if (active) {
-          setLoadedDocument({ key: documentKey, error });
+          setLoadedDocument({ key: filename, error });
         }
       });
     return () => {
       active = false;
     };
-  }, [documentKey, specializationLinks]);
+  }, [filename, specializationLinks]);
 
   const isDocumentReady =
-    loadedDocument?.key === documentKey && loadedDocument.content;
+    loadedDocument?.key === filename && loadedDocument.content;
   const isDocumentError =
-    loadedDocument?.key === documentKey && loadedDocument.error;
-  const title = specialization
-    ? `${classOption.label}: ${specialization.label}`
-    : classOption.label;
+    loadedDocument?.key === filename && loadedDocument.error;
+  const title = relatedDocument
+    ? `${classOption.label}: ${specialization.label}: ${relatedDocument.label}`
+    : specialization
+      ? `${classOption.label}: ${specialization.label}`
+      : classOption.label;
   const status = isDocumentReady
     ? null
     : {

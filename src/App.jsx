@@ -11,12 +11,21 @@ const classRoutes = classes.flatMap((classOption) => [
     Page: Pages.ClassDocument,
     classId: classOption.id,
   },
-  ...classOption.specializations.map((specialization) => ({
-    path: `/classes/${classOption.id}/${specialization.id}`,
-    Page: Pages.ClassDocument,
-    classId: classOption.id,
-    specializationId: specialization.id,
-  })),
+  ...classOption.specializations.flatMap((specialization) => [
+    {
+      path: `/classes/${classOption.id}/${specialization.id}`,
+      Page: Pages.ClassDocument,
+      classId: classOption.id,
+      specializationId: specialization.id,
+    },
+    ...(specialization.relatedDocuments ?? []).map((document) => ({
+      path: `/classes/${classOption.id}/${specialization.id}/${document.id}`,
+      Page: Pages.ClassDocument,
+      classId: classOption.id,
+      specializationId: specialization.id,
+      documentId: document.id,
+    })),
+  ]),
 ]);
 
 const routes = [
@@ -58,12 +67,16 @@ const App = () => (
   <HashRouter>
     <Layout homePath={homePath} navigation={navigation}>
       <Routes>
-        {routes.map(({ path, Page, classId, specializationId }) => (
+        {routes.map(({ path, Page, classId, specializationId, documentId }) => (
           <Route
             key={path}
             path={path}
             element={
-              <Page classId={classId} specializationId={specializationId} />
+              <Page
+                classId={classId}
+                specializationId={specializationId}
+                documentId={documentId}
+              />
             }
           />
         ))}

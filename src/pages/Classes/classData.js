@@ -8,9 +8,17 @@ export const classes = [
         id: 'death-caller',
         label: 'Death Caller',
         file: 'mage-death-caller',
-        supplemental: [
-          'mage-death-caller-minion-rules',
-          'mage-death-caller-portfolio',
+        relatedDocuments: [
+          {
+            id: 'minion-rules',
+            label: 'Minion Rules',
+            file: 'mage-death-caller-minion-rules',
+          },
+          {
+            id: 'portfolio',
+            label: 'Portfolio',
+            file: 'mage-death-caller-portfolio',
+          },
         ],
       },
       { id: 'evoker', label: 'Evoker', file: 'mage-evoker' },
@@ -51,9 +59,17 @@ export const classes = [
         id: 'ranger',
         label: 'Ranger',
         file: 'rogue-ranger',
-        supplemental: [
-          'rogue-ranger-companion-rules',
-          'rogue-ranger-companions',
+        relatedDocuments: [
+          {
+            id: 'companion-rules',
+            label: 'Companion Rules',
+            file: 'rogue-ranger-companion-rules',
+          },
+          {
+            id: 'companions',
+            label: 'Companions',
+            file: 'rogue-ranger-companions',
+          },
         ],
       },
       { id: 'tempest', label: 'Tempest', file: 'rogue-tempest' },
