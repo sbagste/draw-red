@@ -1,0 +1,193 @@
+.ancestries-page {
+  min-height: 70vh;
+  padding: 72px var(--site-horizontal-spacing) 110px;
+  background:
+    radial-gradient(ellipse at 82% 0, #641a1e45 0, transparent 38%),
+    linear-gradient(120deg, #151111, #1a1212 55%, #120f0f);
+}
+
+.ancestries-layout {
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 760px);
+  gap: clamp(40px, 7vw, 100px);
+  margin: 0 auto;
+}
+
+.ancestries-sidebar nav {
+  position: sticky;
+  top: 32px;
+}
+
+.ancestries-sidebar-title,
+.ancestries-eyebrow {
+  color: #c46b64;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ancestries-sidebar-title {
+  margin: 12px 0 20px;
+}
+
+.ancestries-sidebar ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 1px solid #6c3a37;
+  list-style: none;
+}
+
+.ancestries-sidebar li + li {
+  margin-top: 15px;
+}
+
+.ancestries-sidebar button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #cbbdb2;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+
+.ancestries-sidebar button:hover {
+  color: #f1ddd0;
+}
+
+.ancestries-sidebar button:focus-visible {
+  outline: 2px solid #e6bca0;
+  outline-offset: 5px;
+}
+
+.ancestries-eyebrow {
+  margin-bottom: 16px;
+}
+
+.ancestries-content {
+  min-width: 0;
+  color: #d5c9bf;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.ancestries-content h1,
+.ancestries-content h2,
+.ancestries-content h3,
+.ancestries-content h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.ancestries-content h1 {
+  margin: 0 0 44px;
+  color: #f4e9de;
+  font-size: clamp(46px, 5.2vw, 70px);
+  letter-spacing: -0.035em;
+}
+
+.ancestries-content h2 {
+  scroll-margin-top: 32px;
+  margin: 64px 0 24px;
+  padding-top: 30px;
+  border-top: 1px solid #75413d;
+  color: #edddd0;
+  font-size: clamp(32px, 4vw, 42px);
+}
+
+.ancestries-content h1 + h2 {
+  margin-top: 0;
+}
+
+.ancestries-content h3 {
+  margin: 32px 0 12px;
+  color: #d8867a;
+  font-size: 22px;
+}
+
+.ancestries-content h4 {
+  margin: 30px 0 12px;
+  color: #f0dfd1;
+  font-size: 20px;
+}
+
+.ancestries-content p {
+  margin-bottom: 18px;
+}
+
+.ancestries-content strong {
+  color: #f2e3d6;
+}
+
+.ancestries-content blockquote {
+  margin: 20px 0;
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid #a34a47;
+  color: #c7b3a5;
+}
+
+.ancestries-content blockquote p {
+  margin: 0;
+}
+
+.ancestry-table-wrap {
+  max-width: 100%;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.ancestries-content table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ancestries-content th,
+.ancestries-content td {
+  padding: 12px 16px;
+  border: 1px solid #69413c;
+}
+
+.ancestries-content th {
+  background: #59292d;
+  color: #f2e3d6;
+}
+
+.ancestries-content td {
+  background: #211919;
+}
+
+.ancestries-content li {
+  padding-left: 4px;
+}
+
+@media (max-width: 760px) {
+  .ancestries-page {
+    padding-top: 52px;
+    padding-bottom: 75px;
+  }
+
+  .ancestries-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+
+  .ancestries-sidebar-title {
+    margin-top: 0;
+  }
+
+  .ancestries-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 0 0 0 16px;
+  }
+
+  .ancestries-sidebar li + li {
+    margin-top: 0;
+  }
+}

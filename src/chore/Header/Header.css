@@ -40,11 +40,8 @@
   text-transform: uppercase;
 }
 
-.nav-status {
-  margin-left: 8px;
-  color: #b6a49a;
-  font-size: 9px;
-  letter-spacing: 0.08em;
+.nav-link:hover {
+  color: #d97770;
 }
 
 @media (max-width: 760px) {

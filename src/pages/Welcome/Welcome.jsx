@@ -1,4 +1,5 @@
-import './Welcome.css'
+import { Link } from 'react-router';
+import './Welcome.css';
 
 const StainedWindow = () => (
   <svg
@@ -35,7 +36,7 @@ const StainedWindow = () => (
     />
     <path d="M57 612h386" stroke="#997664" strokeWidth="4" />
   </svg>
-)
+);
 
 const Crest = () => (
   <svg
@@ -81,7 +82,7 @@ const Crest = () => (
       strokeWidth="3"
     />
   </svg>
-)
+);
 
 const Welcome = () => (
   <section className="hero" aria-labelledby="hero-title">
@@ -91,7 +92,11 @@ const Welcome = () => (
       </h1>
       <div className="hero-rule" aria-hidden="true" />
       <p className="hero-copy">Follow the guide and forge your hero.</p>
-      <button className="primary-link" type="button" disabled>
+      <Link
+        className="primary-link"
+        to="/ancestries"
+        onClick={() => window.scrollTo(0, 0)}
+      >
         START WITH YOUR ANCESTRY
         <svg
           className="crossed-swords"
@@ -107,8 +112,7 @@ const Welcome = () => (
             strokeLinejoin="round"
           />
         </svg>
-      </button>
-      <p className="availability-note">Ancestries coming soon</p>
+      </Link>
     </div>
     <div className="hero-art" aria-hidden="true">
       <div className="art-glow" />
@@ -116,6 +120,6 @@ const Welcome = () => (
       <Crest />
     </div>
   </section>
-)
+);
 
-export default Welcome
+export default Welcome;

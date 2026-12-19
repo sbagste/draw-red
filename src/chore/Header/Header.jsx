@@ -1,5 +1,5 @@
-import { Link } from 'react-router'
-import './Header.css'
+import { Link } from 'react-router';
+import './Header.css';
 
 const Header = () => (
   <header className="site-header">
@@ -19,11 +19,15 @@ const Header = () => (
       </span>
     </Link>
     <nav aria-label="Main navigation">
-      <button className="nav-link" type="button" disabled>
-        Ancestries <span className="nav-status">Coming soon</span>
-      </button>
+      <Link
+        className="nav-link"
+        to="/ancestries"
+        onClick={() => window.scrollTo(0, 0)}
+      >
+        Ancestries
+      </Link>
     </nav>
   </header>
-)
+);
 
-export default Header
+export default Header;
