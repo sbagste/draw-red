@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   gap: 80px;
-  padding: 0 7%;
+  padding: 0 var(--site-horizontal-spacing);
   border-bottom: 1px solid #ffffff14;
   background: #120f0f;
 }
@@ -52,7 +52,6 @@
     min-height: 72px;
     justify-content: space-between;
     gap: 24px;
-    padding: 0 6%;
   }
 
   .nav-link {

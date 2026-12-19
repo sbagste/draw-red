@@ -1,4 +1,5 @@
 :root {
+  --site-horizontal-spacing: 7%;
   font-family: Arial, Helvetica, sans-serif;
   color: #eee8df;
   background: #100e0e;
@@ -17,6 +18,16 @@ body {
   margin: 0;
 }
 
+.site-shell {
+  overflow: hidden;
+  background: #100e0e;
+}
+
+h1,
+p {
+  margin-top: 0;
+}
+
 a {
   color: inherit;
 }
@@ -29,4 +40,10 @@ a:focus-visible {
 ::selection {
   color: #fff;
   background: #942b32;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --site-horizontal-spacing: 6%;
+  }
 }

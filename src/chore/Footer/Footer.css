@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   gap: 20px;
-  padding: 26px 7%;
+  padding: 26px var(--site-horizontal-spacing);
   border-top: 1px solid #ffffff12;
   color: #a89b90;
   font-size: 9px;
@@ -29,6 +29,6 @@
   .site-footer {
     flex-direction: column;
     gap: 12px;
-    padding: 24px 6%;
+    padding: 24px var(--site-horizontal-spacing);
   }
 }

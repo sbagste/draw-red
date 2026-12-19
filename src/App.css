@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding: 82px 7% 92px;
+  padding: 82px var(--site-horizontal-spacing) 92px;
   background:
     radial-gradient(ellipse at 75% 48%, #641a1e80 0, transparent 38%),
     linear-gradient(110deg, #151111 5%, #1c1212 51%, #120f0f 100%);
@@ -22,11 +22,6 @@
   position: relative;
   z-index: 1;
   max-width: 630px;
-}
-
-h1,
-p {
-  margin-top: 0;
 }
 
 h1 {
@@ -139,7 +134,7 @@ h1 span {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding: 72px 6% 75px;
+    padding: 72px var(--site-horizontal-spacing) 75px;
   }
 
   .hero-content {
