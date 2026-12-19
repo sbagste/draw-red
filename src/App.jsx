@@ -1,15 +1,20 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import Layout from './chore/Layout/Layout';
-import Ancestries from './pages/Ancestries/Ancestries';
-import Welcome from './pages/Welcome/Welcome';
+import * as Pages from './pages';
+
+const routes = {
+  '/': Pages.Welcome,
+  '/welcome': Pages.Welcome,
+  '/ancestries': Pages.Ancestries,
+};
 
 const App = () => (
   <HashRouter>
     <Layout>
       <Routes>
-        <Route path="/" element={<Welcome />} />
-        <Route path="/welcome" element={<Welcome />} />
-        <Route path="/ancestries" element={<Ancestries />} />
+        {Object.entries(routes).map(([path, Page]) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
       </Routes>
     </Layout>
   </HashRouter>
