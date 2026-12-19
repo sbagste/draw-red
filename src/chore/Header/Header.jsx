@@ -1,5 +1,59 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import './Header.css';
+
+const SubmenuLink = ({ item, onNavigate }) => (
+  <li className={item.children?.length ? 'nav-submenu-group' : undefined}>
+    <Link
+      className="nav-submenu-link"
+      to={item.path}
+      onClick={() => {
+        onNavigate();
+        window.scrollTo(0, 0);
+      }}
+    >
+      {item.label}
+    </Link>
+    {item.children?.length > 0 && (
+      <ul className="nav-submenu-nested">
+        {item.children.map((child) => (
+          <SubmenuLink key={child.path} item={child} onNavigate={onNavigate} />
+        ))}
+      </ul>
+    )}
+  </li>
+);
+
+const NavigationItem = ({ item }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const closeMenu = () => setIsOpen(false);
+
+  return item.children?.length ? (
+    <li className="nav-dropdown">
+      <details
+        open={isOpen}
+        onToggle={(event) => setIsOpen(event.currentTarget.open)}
+      >
+        <summary className="nav-link">{item.label}</summary>
+        <ul className="nav-dropdown-menu">
+          {item.children.map((child) => (
+            <SubmenuLink key={child.path} item={child} onNavigate={closeMenu} />
+          ))}
+        </ul>
+      </details>
+    </li>
+  ) : (
+    <li>
+      <Link
+        className="nav-link"
+        to={item.path}
+        onClick={() => window.scrollTo(0, 0)}
+      >
+        {item.label}
+      </Link>
+    </li>
+  );
+};
 
 const Header = ({ homePath, navigation }) => (
   <header className="site-header">
@@ -19,16 +73,11 @@ const Header = ({ homePath, navigation }) => (
       </span>
     </Link>
     <nav aria-label="Main navigation">
-      {navigation.map(({ path, label }) => (
-        <Link
-          key={path}
-          className="nav-link"
-          to={path}
-          onClick={() => window.scrollTo(0, 0)}
-        >
-          {label}
-        </Link>
-      ))}
+      <ul className="site-navigation">
+        {navigation.map((item) => (
+          <NavigationItem key={item.path} item={item} />
+        ))}
+      </ul>
     </nav>
   </header>
 );

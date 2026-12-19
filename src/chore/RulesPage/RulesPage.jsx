@@ -27,34 +27,46 @@ const goToSection = (name) => {
   }
 };
 
-const RulesPage = ({ content, title }) => {
+const RulesPage = ({ content, title, toolbar, status }) => {
   const sections = [...content.matchAll(/^## (.+)$/gm)].map(
     (match) => match[1],
   );
 
   return (
     <div className="rules-page">
+      {toolbar && <div className="rules-toolbar">{toolbar}</div>}
       <div className="rules-layout">
-        <aside className="rules-sidebar">
-          <nav aria-label={`${title} on this page`}>
-            <p className="rules-sidebar-title">On this page</p>
-            <ul>
-              {sections.map((name) => (
-                <li key={name}>
-                  <button type="button" onClick={() => goToSection(name)}>
-                    {name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
-        <article className="rules-content">
-          <p className="rules-eyebrow">Create your hero</p>
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-            {content}
-          </ReactMarkdown>
-        </article>
+        {status ? (
+          <p className="rules-status" role={status.error ? 'alert' : 'status'}>
+            {status.message}
+          </p>
+        ) : (
+          <>
+            <aside className="rules-sidebar">
+              <nav aria-label={`${title} on this page`}>
+                <p className="rules-sidebar-title">On this page</p>
+                <ul>
+                  {sections.map((name) => (
+                    <li key={name}>
+                      <button type="button" onClick={() => goToSection(name)}>
+                        {name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+            <article className="rules-content">
+              <p className="rules-eyebrow">Create your hero</p>
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={components}
+              >
+                {content}
+              </ReactMarkdown>
+            </article>
+          </>
+        )}
       </div>
     </div>
   );

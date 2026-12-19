@@ -14,9 +14,19 @@
   margin: 0 auto;
 }
 
+.rules-toolbar {
+  max-width: 1180px;
+  margin: 0 auto 34px;
+}
+
 .rules-sidebar nav {
   position: sticky;
   top: 32px;
+}
+
+.rules-status {
+  grid-column: 2;
+  color: #d5c9bf;
 }
 
 .rules-sidebar-title,
@@ -187,6 +197,10 @@
   .rules-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 42px;
+  }
+
+  .rules-status {
+    grid-column: 1;
   }
 
   .rules-sidebar-title {
