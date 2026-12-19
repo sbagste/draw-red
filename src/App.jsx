@@ -1,6 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import Layout from './chore/Layout/Layout'
-import Welcome from './pages/Welcome'
+import Welcome from './pages/Welcome/Welcome'
 
 const App = () => (
   <HashRouter>
