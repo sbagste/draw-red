@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import './Header.css';
 
@@ -26,11 +26,29 @@ const SubmenuLink = ({ item, onNavigate }) => (
 
 const NavigationItem = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const closeMenu = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+
+    const closeOnOutsidePointer = (event) => {
+      if (!dropdownRef.current?.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+  }, [isOpen]);
 
   return item.children?.length ? (
     <li className="nav-dropdown">
       <details
+        ref={dropdownRef}
         open={isOpen}
         onToggle={(event) => setIsOpen(event.currentTarget.open)}
       >
