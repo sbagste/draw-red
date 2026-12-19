@@ -1,5 +1,5 @@
 import './App.css'
-import Layout from './chore/Layout'
+import Layout from './chore/Layout/Layout'
 
 const StainedWindow = () => (
   <svg className="stained-window" viewBox="0 0 500 650" fill="none" aria-hidden="true">
